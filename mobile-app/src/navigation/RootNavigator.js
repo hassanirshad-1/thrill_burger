@@ -5,6 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View, Text, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { COLORS, FONT_SIZES } from '../theme';
+import TabBarIcon from '../components/TabBarIcon';
 
 // Screens - Auth
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -49,30 +50,6 @@ const headerOptions = {
     />
   ),
 };
-
-function TabIcon({ emoji, focused }) {
-  return (
-    <View style={tabIconStyles.container}>
-      <Text style={[tabIconStyles.emoji, focused && tabIconStyles.focused]}>
-        {emoji}
-      </Text>
-    </View>
-  );
-}
-
-const tabIconStyles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emoji: {
-    fontSize: 22,
-    opacity: 0.5,
-  },
-  focused: {
-    opacity: 1,
-  },
-});
 
 // Home Stack
 function HomeStack() {
@@ -137,17 +114,25 @@ function MainTabs() {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: COLORS.surface,
-          borderTopColor: COLORS.cardBorder,
-          borderTopWidth: 1,
-          height: 85,
+          borderTopColor: 'transparent',
+          borderTopWidth: 0,
+          height: 88,
           paddingBottom: 25,
-          paddingTop: 8,
+          paddingTop: 10,
+          // Subtle shadow on top
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.3,
+          shadowRadius: 8,
+          elevation: 15,
         },
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.textMuted,
         tabBarLabelStyle: {
-          fontSize: FONT_SIZES.tiny,
-          fontWeight: '600',
+          fontSize: 10,
+          fontWeight: '700',
+          letterSpacing: 0.5,
+          marginTop: 2,
         },
       }}
     >
@@ -156,7 +141,7 @@ function MainTabs() {
         component={HomeStack}
         options={{
           tabBarLabel: 'Home',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🏠" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="home" focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -164,7 +149,7 @@ function MainTabs() {
         component={MenuStack}
         options={{
           tabBarLabel: 'Menu',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🍔" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="menu" focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -172,7 +157,7 @@ function MainTabs() {
         component={LocationsScreen}
         options={{
           tabBarLabel: 'Locations',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="📍" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="locations" focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -180,7 +165,7 @@ function MainTabs() {
         component={OrdersStack}
         options={{
           tabBarLabel: 'Orders',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="📦" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="orders" focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -188,7 +173,7 @@ function MainTabs() {
         component={AccountStack}
         options={{
           tabBarLabel: 'Account',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="👤" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="account" focused={focused} />,
         }}
       />
     </Tab.Navigator>
